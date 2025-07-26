@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Successful | IceCreamy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-yellow-100 to-orange-100 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white shadow-lg rounded-xl p-8 max-w-md w-full text-center">
+        <div class="text-green-500 text-5xl mb-4">✅</div>
+        <h2 class="text-3xl font-bold text-gray-800 mb-2">Order Successful!</h2>
+        <p class="text-gray-600 text-lg mb-4">Thank you for your order, <span class="font-semibold text-orange-600">{{ order.name }}</span>.</p>
+        <p class="text-gray-700">We'll deliver your ice cream to:</p>
+        <p class="font-medium text-gray-800 mt-2 border p-3 rounded bg-gray-100">{{ order.address }}</p>
+        
+        <a href="{% url 'dashboard' %}" class="mt-6 inline-block bg-orange-500 text-white px-5 py-2 rounded-lg hover:bg-orange-600 transition duration-300">
+            Continue Shopping 🍦
+        </a>
+    </div>
+
+</body>
+</html>

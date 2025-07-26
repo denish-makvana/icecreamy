@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+<!--Navbar-->
+<nav class="px-6 py-4 flex items-center justify-between shadow-sm" style="background-color: #FDF6EC;">
+  <a class="text-2xl font-bold text-gray-800" href="#">🍦 IceCreamy</a>
+  <ul class="flex space-x-6">
+    <li><a href="{% url 'dashboard' %}" class="text-gray-700 hover:text-pink-500 font-medium">Home</a></li>
+    <li><a href="{% url 'view_cart' %}" class="text-gray-700 hover:text-pink-500 font-medium">Cart 🛒</a></li>
+    <li><a href="{% url 'logout' %}" class="text-red-500 hover:underline font-medium">Logout</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section (Fade + Slide Combo) -->
+<section class="py-12 bg-white">
+  <div class="container mx-auto px-4 text-center">
+        <!-- Carousel Container -->
+    <div class="relative w-full h-96 overflow-hidden mx-auto">
+      {% for product in products %}
+        <div class="carousel-slide absolute inset-0 flex flex-col items-center justify-center opacity-0 translate-x-full transition-all duration-1000 ease-in-out"
+             data-index="{{ forloop.counter0 }}">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}"
+               class="w-48 h-48 object-cover rounded-full shadow-lg sparkle-animation">
+          <h3 class="mt-4 text-2xl font-semibold opacity-0 transition-opacity duration-1000 flavor-name">{{ product.name }}</h3>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Background Carousel Script -->
+<script>
+  const slides = document.querySelectorAll('.carousel-slide');
+  const flavorNames = document.querySelectorAll('.flavor-name');
+  let current = 0;
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      if (i === index) {
+        slide.classList.remove('opacity-0', 'translate-x-full');
+        slide.classList.add('opacity-100', 'translate-x-0');
+        flavorNames[i].classList.add('opacity-100');
+      } else {
+        slide.classList.remove('opacity-100', 'translate-x-0');
+        slide.classList.add('opacity-0', 'translate-x-full');
+        flavorNames[i].classList.remove('opacity-100');
+      }
+    });
+  }
+
+  // Initial show
+  showSlide(current);
+
+  // Auto-cycle
+  setInterval(() => {
+    current = (current + 1) % slides.length;
+    showSlide(current);
+  }, 4000);
+</script>
+
+
+    <div class="container mx-auto px-4 py-8">
+  <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">All Products</h1>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+    {% for product in products %}
+    <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition duration-300 p-4 text-center">
+      <div class="bg-pink-50 rounded-lg p-4">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}"
+             class="w-full h-48 object-cover rounded-md mx-auto mb-4 shadow-sm" />
+      </div>
+      <h2 class="text-lg font-semibold text-gray-800">{{ product.name }}</h2>
+      <p class="text-sm text-gray-500 mb-2">₹{{ product.price }}</p>
+
+      <form method="POST" action="{% url 'place_order' product.id %}" class="space-y-3 mt-3">
+        {% csrf_token %}
+        <input type="number" name="quantity" min="1" value="1"
+               class="w-20 mx-auto text-center border border-pink-200 rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-pink-300">
+        <button type="submit"
+                class="w-full bg-pink-500 text-white py-2 rounded-full hover:bg-pink-600 transition">
+          Add to Cart
+        </button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<!-- Footer -->
+<footer class="bg-gray-800 text-white py-6 mt-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center">
+    
+    <!-- Left: Logo & Text -->
+    <div class="mb-4 sm:mb-0 text-center sm:text-left">
+      <h2 class="text-lg font-semibold">🍦 IceCreamy</h2>
+      <p class="text-sm text-gray-400">Sweetness Served Cold</p>
+    </div>
+
+    <!-- Center: Links -->
+    <div class="mb-4 sm:mb-0 space-x-4 text-sm">
+      <a href="#" class="hover:text-pink-400">Home</a>
+      <a href="#" class="hover:text-pink-400">All Products</a>
+      <a href="#" class="hover:text-pink-400">Contact</a>
+    </div>
+
+    <!-- Right: Social Icons -->
+    <div class="space-x-4 text-xl">
+      <a href="#" class="hover:text-pink-400"><i class="fab fa-facebook"></i></a>
+      <a href="#" class="hover:text-pink-400"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="hover:text-pink-400"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="text-center text-gray-500 text-sm mt-4">
+    &copy; 2025 IceCreamy. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>

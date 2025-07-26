@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#fdf6ec] font-sans min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-md p-6 rounded-tr-3xl rounded-br-3xl">
+    <h2 class="text-xl font-bold mb-6">Admin Dashboard</h2>
+    <ul class="space-y-4 text-gray-800 font-medium">
+      <li><a href="{% url 'add_product' %}" class="flex items-center gap-2 hover:text-pink-500">➕ Add Product</a></li>
+      <li><a href="{% url 'manage_inventory' %}" class="flex items-center gap-2 hover:text-pink-500">📦 Manage Inventory</a></li>
+      <li><a href="{% url 'view_orders' %}" class="flex items-center gap-2 hover:text-pink-500">🧾 View Orders</a></li>
+      <li><a href="{% url 'export_orders_csv' %}" class="flex items-center gap-2 hover:text-pink-500">⬇️ Export Orders</a></li>
+      <li><a href="{% url 'admin_logout' %}" class="flex items-center gap-2 text-red-500 hover:underline">↩️ Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-10 space-y-8">
+    <h1 class="text-3xl font-bold text-gray-700">Sales Overview</h1>
+
+    <!-- Revenue Card -->
+    <div class="bg-white p-6 rounded-xl shadow-md w-full">
+      <h2 class="text-lg font-semibold text-gray-600">Total Revenue</h2>
+      <p class="text-4xl font-bold text-pink-600 mt-2">₹<span id="totalRevenue">0.00</span></p>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Monthly Sales Chart -->
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold mb-2 text-gray-700">Monthly Sales</h3>
+        <canvas id="monthlySalesChart" height="200"></canvas>
+      </div>
+
+      <!-- Product Pie Chart -->
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold mb-2 text-gray-700">Top Products</h3>
+        <canvas id="productPieChart" height="200"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <!-- Chart.js Data Load -->
+  <script>
+    fetch("{% url 'sales_data' %}")
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById('totalRevenue').textContent = data.total_revenue.toFixed(2);
+
+      new Chart(document.getElementById('monthlySalesChart'), {
+        type: 'line',
+        data: {
+          labels: data.monthly_labels,
+          datasets: [{
+            label: 'Sales Count',
+            data: data.monthly_counts,
+            borderColor: '#d16c84',
+            backgroundColor: 'rgba(209, 108, 132, 0.1)',
+            fill: true,
+            tension: 0.4
+          }]
+        }
+      });
+
+      new Chart(document.getElementById('productPieChart'), {
+        type: 'bar',
+        data: {
+          labels: data.product_labels,
+          datasets: [{
+            label: 'Units Sold',
+            data: data.product_data,
+            backgroundColor: [
+              '#f9c5d1', '#eab7d7', '#cda9ec', '#b0c4ef', '#99e2b4'
+            ]
+          }]
+        },
+        options: {
+          indexAxis: 'y'
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

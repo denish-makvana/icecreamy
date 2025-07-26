@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard | IceCreamy</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="px-6 py-4 flex items-center justify-between shadow-sm" style="background-color: #FDF6EC;">
+  <a class="text-2xl font-bold text-gray-800" href="#">🍦 IceCreamy</a>
+  <ul class="flex space-x-6">
+    <li><a href="{% url 'dashboard' %}" class="text-gray-700 hover:text-pink-500 font-medium">Home</a></li>
+    <li><a href="{% url 'view_cart' %}" class="text-gray-700 hover:text-pink-500 font-medium">Cart 🛒</a></li>
+    <li><a href="{% url 'logout' %}" class="text-red-500 hover:underline font-medium">Logout</a></li>
+  </ul>
+</nav>
+<!---Hero Section-->
+<div class="container mx-auto px-4 mt-8">
+  <div class="relative h-[400px] sm:h-[500px] flex items-center justify-center rounded-lg overflow-hidden">
+    
+    <!-- Background Image Layer -->
+    <div id="hero-bg" class="absolute inset-0 bg-cover bg-center transition-transform duration-700"
+         style="background-image: url('/static/images/chocolate_c.png'); z-index: 0;">
+    </div>
+
+    <!-- Content Overlay -->
+    <div class="relative z-10 bg-black bg-opacity-40 p-6 rounded-lg text-center text-white">
+      <h1 class="text-3xl sm:text-4xl font-bold">Welcome to icecreamy</h1>
+      <p class="mt-2 text-sm sm:text-lg">Explore our delightful range of ice cream flavors and special offers.</p>
+      <a href="{% url 'view_all_products' %}" class="inline-block mt-4 px-6 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-full font-semibold">
+        Shop Now
+      </a>
+    </div>
+  </div>
+</div>
+<!--Java Script-->
+<script>
+  const heroBg = document.getElementById('hero-bg');
+  const images = [
+    "/static/images/chocolate_c.png",
+    "/static/images/Strawberry_c.png",
+    "/static/images/vanilla.png",
+    "/static/images/sizzler.png"
+  ];
+
+  let current = 0;
+
+  setInterval(() => {
+    // Slide out
+    heroBg.style.transform = "translateX(100%)";
+
+    setTimeout(() => {
+      // Reset position and change image
+      current = (current + 1) % images.length;
+      heroBg.style.backgroundImage = `url('${images[current]}')`;
+
+      // Slide in from left
+      heroBg.style.transition = "none";         // Disable transition to reset
+      heroBg.style.transform = "translateX(-100%)";
+
+      // Then re-enable transition and slide to normal
+      setTimeout(() => {
+        heroBg.style.transition = "transform 0.7s ease-in-out";
+        heroBg.style.transform = "translateX(0%)";
+      }, 50);
+    }, 600);
+  }, 4000);
+</script>
+
+<!-- Featured Flavors Section -->
+<section class="py-12 bg-white">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-8">🍦 Featured Flavors</h2>
+
+    <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
+      <!-- Flavor Card 1 -->
+       {% for product in products %}
+      <div class="min-w-[250px] bg-pink-50 rounded-lg shadow-md p-4 flex-shrink-0">
+        <img src="{{ product.image.url }}" alt="Chocolate" class="w-full h-40 object-cover rounded">
+        <h3 class="mt-4 text-xl font-semibold text-center">{{ product.name }}</h3>
+        <div class="flex justify-center mt-4">
+          <a href="{% url 'place_order' product.id %}" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded transition duration-300">
+            Order Now
+          </a>
+        </div>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- Footer -->
+<footer class="bg-gray-800 text-white py-6 mt-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center">
+    
+    <!-- Left: Logo & Text -->
+    <div class="mb-4 sm:mb-0 text-center sm:text-left">
+      <h2 class="text-lg font-semibold">🍦 IceCreamy</h2>
+      <p class="text-sm text-gray-400">Sweetness Served Cold</p>
+    </div>
+
+    <!-- Center: Links -->
+    <div class="mb-4 sm:mb-0 space-x-4 text-sm">
+      <a href="#" class="hover:text-pink-400">Home</a>
+      <a href="#" class="hover:text-pink-400">All Products</a>
+      <a href="#" class="hover:text-pink-400">Contact</a>
+    </div>
+
+    <!-- Right: Social Icons -->
+    <div class="space-x-4 text-xl">
+      <a href="#" class="hover:text-pink-400"><i class="fab fa-facebook"></i></a>
+      <a href="#" class="hover:text-pink-400"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="hover:text-pink-400"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="text-center text-gray-500 text-sm mt-4">
+    &copy; 2025 IceCreamy. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
