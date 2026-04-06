@@ -39,9 +39,7 @@ urlpatterns = [
     path('delete-product/<int:product_id>/', views.delete_product, name='delete_product'),
     path('admin/sales-data/', views.sales_data, name='sales_data'),
     path('all-products/', views.view_all_products, name='view_all_products'), 
-
-    
-
+    path('order-history/', views.order_history, name='order_history'),
 
 ]
 
